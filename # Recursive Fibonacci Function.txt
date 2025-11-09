@@ -1,0 +1,33 @@
+# Recursive Fibonacci Function
+def recursive_fibonacci(n):
+    if n <= 1:
+        return n
+    return recursive_fibonacci(n-1) + recursive_fibonacci(n-2)
+
+
+# Non-Recursive Fibonacci Function
+def non_recursive_fibonacci(n):
+    first = 0
+    second = 1
+
+    print(first)
+    if n > 1:
+        print(second)
+
+    for i in range(2, n):
+        third = first + second
+        print(third)
+        first = second
+        second = third
+
+
+# Main Program
+if __name__ == "__main__":
+    n = int(input("Enter how many Fibonacci numbers you want: "))
+
+    print("\nRecursive Fibonacci:")
+    for i in range(n):
+        print(recursive_fibonacci(i))
+
+    print("\nNon-Recursive Fibonacci:")
+    non_recursive_fibonacci(n)

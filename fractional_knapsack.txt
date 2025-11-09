@@ -1,0 +1,38 @@
+def fractional_knapsack():
+    n = int(input("Enter number of items: "))
+
+    weights = []
+    values = []
+
+    # Taking user input for weights and values
+    for i in range(n):
+        w = float(input(f"Enter weight of item {i+1}: "))
+        v = float(input(f"Enter value of item {i+1}: "))
+        weights.append(w)
+        values.append(v)
+
+    capacity = float(input("\nEnter knapsack capacity: "))
+    res = 0.0
+
+    # Pair each item as (weight, value) and sort by value/weight ratio
+    items = sorted(zip(weights, values), key=lambda x: x[1]/x[0], reverse=True)
+
+    for weight, value in items:
+        if capacity <= 0:
+            break
+        
+        # If whole item can be taken
+        if weight <= capacity:
+            res += value
+            capacity -= weight
+        else:
+            # Take the fraction of the remaining capacity
+            ratio = value / weight
+            res += capacity * ratio
+            capacity = 0
+    
+    print("\nMaximum value you can get:", res)
+
+
+if __name__ == "__main__":
+    fractional_knapsack()
